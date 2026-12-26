@@ -1,0 +1,6 @@
+import { ArrowUpRight } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { CTA, PageHero, SectionHeading } from '../components/common/UI'
+import { industries } from '../data/industries'
+
+export default function Industries() { return <><PageHero eyebrow="INDUSTRIES WE SERVE" title="Software That Understands Your Industry." text="Every industry has its own processes, pressures, and opportunities. We design solutions around those realities." /><section className="section industries-page"><div className="container"><SectionHeading eyebrow="WHERE WE CAN HELP" title="Different sectors. Specific workflows." text="These are industries we can support with tailored software; each engagement begins with understanding the business." /><div className="industries-grid">{industries.map((industry, index) => <article className="industry-card" key={industry.title}><div className="industry-card-head"><industry.icon size={32} strokeWidth={1.4} /><span>{String(index + 1).padStart(2, '0')}</span></div><h3>{industry.title}</h3><p>{industry.description}</p><Link to="/contact" aria-label={`Discuss a ${industry.title} project`}><ArrowUpRight size={19} /></Link></article>)}</div></div></section><CTA /></> }

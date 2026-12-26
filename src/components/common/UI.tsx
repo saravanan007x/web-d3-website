@@ -1,0 +1,9 @@
+import { ArrowRight } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import type { ReactNode } from 'react'
+
+export function Eyebrow({ children, light = false }: { children: ReactNode; light?: boolean }) { return <span className={`eyebrow${light ? ' eyebrow-light' : ''}`}><span className="eyebrow-line" />{children}</span> }
+export function SectionHeading({ eyebrow, title, text, light = false }: { eyebrow: string; title: string; text?: string; light?: boolean }) { return <div className={`section-heading${light ? ' section-heading-light' : ''}`}><Eyebrow light={light}>{eyebrow}</Eyebrow><h2>{title}</h2>{text && <p>{text}</p>}</div> }
+export function ButtonLink({ to, children, secondary = false, light = false }: { to: string; children: ReactNode; secondary?: boolean; light?: boolean }) { return <Link className={`button ${secondary ? 'button-secondary' : 'button-primary'}${light ? ' button-light' : ''}`} to={to}>{children}<ArrowRight size={17} strokeWidth={2} aria-hidden="true" /></Link> }
+export function PageHero({ eyebrow, title, text }: { eyebrow: string; title: string; text: string }) { return <section className="page-hero"><div className="container"><Eyebrow light>{eyebrow}</Eyebrow><h1>{title}</h1><p>{text}</p></div><div className="hero-grid" aria-hidden="true" /></section> }
+export function CTA() { return <section className="cta-section"><div className="container cta-inner"><div><Eyebrow light>LET'S WORK TOGETHER</Eyebrow><h2>Your Business. Your Workflow.<br /><em>Your Software.</em></h2><p>Let's turn your operational challenges into practical digital solutions.</p></div><div className="cta-actions"><ButtonLink to="/contact" light>Discuss Your Project</ButtonLink><ButtonLink to="/contact" secondary light>Contact Our Team</ButtonLink></div></div><div className="cta-decoration" aria-hidden="true" /></section> }

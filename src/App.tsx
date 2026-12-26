@@ -1,0 +1,20 @@
+import { lazy, Suspense, useEffect } from 'react'
+import { Route, Routes, useLocation } from 'react-router-dom'
+import Header from './components/layout/Header'
+import Footer from './components/layout/Footer'
+import { company } from './config/company'
+
+const Home = lazy(() => import('./pages/Home'))
+const About = lazy(() => import('./pages/About'))
+const Services = lazy(() => import('./pages/Services'))
+const Projects = lazy(() => import('./pages/Projects'))
+const Industries = lazy(() => import('./pages/Industries'))
+const Contact = lazy(() => import('./pages/Contact'))
+const Privacy = lazy(() => import('./pages/Privacy'))
+
+const titles: Record<string, string> = { '/': 'Web D3 Tech | Custom Software Development & Business Automation', '/about': 'About Us | Web D3 Tech', '/services': 'Services | Web D3 Tech', '/work': 'Selected Work | Web D3 Tech', '/industries': 'Industries | Web D3 Tech', '/contact': 'Contact Us | Web D3 Tech', '/privacy': 'Privacy Policy | Web D3 Tech' }
+const descriptions: Record<string, string> = { '/': 'Web D3 Tech develops custom software, ERP systems, business automation solutions, CRM, websites, and digital applications for growing businesses.', '/about': 'Learn how Web D3 Tech approaches business discovery, design, engineering, and ongoing improvement.', '/services': 'Explore custom software, ERP, websites, automation, analytics, and CRM solutions designed for your business.', '/work': 'Explore approved software and website projects from Web D3 Tech.', '/industries': 'Discover software solutions for manufacturing, logistics, retail, services, and growing businesses.', '/contact': 'Tell Web D3 Tech about your business challenges and software requirements.', '/privacy': 'Read how Web D3 Tech handles website enquiry information.' }
+
+function RouteEffects() { const { pathname, hash } = useLocation(); useEffect(() => { document.title = titles[pathname] || titles['/']; document.querySelector('meta[name="description"]')?.setAttribute('content', descriptions[pathname] || descriptions['/']); document.querySelector('meta[property="og:title"]')?.setAttribute('content', document.title); document.querySelector('meta[property="og:description"]')?.setAttribute('content', descriptions[pathname] || descriptions['/']); if (company.websiteUrl) { let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]'); if (!canonical) { canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.appendChild(canonical) } canonical.href = `${company.websiteUrl.replace(/\/$/, '')}${pathname}` } if (hash) setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth' }), 50); else window.scrollTo(0, 0) }, [pathname, hash]); useEffect(() => { const schema = document.createElement('script'); schema.type = 'application/ld+json'; schema.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: company.name, ...(company.websiteUrl ? { url: company.websiteUrl } : {}) }); document.head.appendChild(schema); if (company.logoIcon) { const favicon = document.createElement('link'); favicon.rel = 'icon'; favicon.href = company.logoIcon; document.head.appendChild(favicon); const ogImage = document.createElement('meta'); ogImage.setAttribute('property', 'og:image'); ogImage.content = new URL(company.logoIcon, location.origin).href; document.head.appendChild(ogImage) } return () => { schema.remove() } }, []); return null }
+
+export default function App() { return <><RouteEffects /><a className="skip-link" href="#main">Skip to content</a><Header /><main id="main"><Suspense fallback={<div className="route-loading" aria-label="Loading page" />}><Routes><Route path="/" element={<Home />} /><Route path="/about" element={<About />} /><Route path="/services" element={<Services />} /><Route path="/work" element={<Projects />} /><Route path="/industries" element={<Industries />} /><Route path="/contact" element={<Contact />} /><Route path="/privacy" element={<Privacy />} /><Route path="*" element={<Home />} /></Routes></Suspense></main><Footer /></> }
